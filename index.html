@@ -2004,6 +2004,228 @@
       body.mode-work .word-desk { min-height: 540px; overflow: visible; }
     }
 
+    /* =====================================================================
+       BESPOKE BUTTON, ICON & MICRO-INTERACTION POLISH LAYER
+       Tactile glass bevels, theme-matched ambient glow, shimmer sweep & SVGs
+       ===================================================================== */
+    .btn, .wt-btn, .hm-btn, .seg-btn, .r-btn, .qchar, .add-page-below, .key, .mode-card, .cheat-item {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Tactile frosted buttons with inner specular rim & springy press */
+    .btn {
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.18s ease,
+                  border-color 0.15s ease,
+                  background 0.15s ease;
+    }
+    [data-theme="midnight"] .btn,
+    [data-theme="snow"] .btn {
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 18%, transparent),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.96); }
+
+    /* Signature gradient primary CTA with subtle light sweep */
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--indigo) 62%, var(--accent)) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 34%, transparent),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .btn.primary::after,
+    .wt-btn.solid::after,
+    .hm-btn.active::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn.primary:hover::after,
+    .wt-btn.solid:hover::after,
+    .hm-btn.active:hover::after { left: 150%; }
+    .btn.primary:hover:not(:disabled) {
+      filter: brightness(1.05);
+      box-shadow: 0 9px 24px color-mix(in srgb, var(--accent) 42%, transparent),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Word Titlebar glass pill buttons */
+    .wt-btn {
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease, box-shadow 0.18s ease;
+    }
+    .wt-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .wt-btn:active { transform: scale(0.95); }
+    .wt-btn.solid {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      font-weight: 800;
+    }
+    [data-theme="sakura"] .wt-btn.solid { color: #b8326a; }
+    [data-theme="snow"] .wt-btn.solid { color: #0c4a6e; }
+
+    /* Polished header session pills & theme switcher */
+    .segmented, .header-mode-nav {
+      border-radius: 11px;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .hm-btn {
+      border-radius: 8px;
+      transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease, box-shadow 0.16s ease;
+    }
+    .hm-btn:active { transform: scale(0.95); }
+    .hm-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--indigo) 58%, var(--accent)) 100%);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 34%, transparent),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .seg-btn {
+      border-radius: 8px;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease, box-shadow 0.15s ease;
+    }
+    .seg-btn:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+    .seg-btn:active { transform: scale(0.95); }
+    .seg-btn.active {
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 22%, transparent),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      font-weight: 700;
+    }
+    [data-theme="sakura"] .seg-btn.active[data-theme-btn="sakura"] {
+      background: linear-gradient(135deg, #fff0f6, #fce7f3);
+      color: #b8326a;
+    }
+    [data-theme="snow"] .seg-btn.active[data-theme-btn="snow"] {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+    }
+
+    /* Ribbon controls: crisp icon buttons + glowing active state */
+    .r-btn {
+      border-radius: 7px;
+      min-width: 28px;
+      height: 28px;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, border-color 0.12s ease, box-shadow 0.14s ease;
+    }
+    .r-btn svg { width: 14.5px; height: 14.5px; transition: transform 0.16s ease; }
+    .r-btn:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+    .r-btn:hover svg { transform: scale(1.08); }
+    .r-btn:active { transform: scale(0.92); }
+    .r-btn.active {
+      background: linear-gradient(135deg, var(--accent-soft), var(--indigo-soft));
+      border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+      color: var(--accent);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 18%, transparent),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .r-select {
+      border-radius: 7px;
+      height: 28px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .r-select:hover { border-color: var(--accent); }
+    .r-select:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    /* Artisan keycap style for Quick Insert Hindi chips */
+    .qchar {
+      border-radius: 7px;
+      min-width: 28px;
+      height: 26px;
+      box-shadow: 0 2px 0 var(--border), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    [data-theme="midnight"] .qchar,
+    [data-theme="snow"] .qchar {
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .qchar:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, var(--surface), var(--accent-soft));
+      border-color: var(--accent);
+      box-shadow: 0 4px 10px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .qchar:active { transform: translateY(1px) scale(0.95); box-shadow: none; }
+
+    /* Glossy brand icon & Word badge */
+    .brand-mark {
+      box-shadow: 0 5px 16px color-mix(in srgb, var(--accent) 36%, transparent),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .word-w-badge {
+      background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.1));
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Live breathing dot inside Remington GAIL status pill */
+    .status-pill .dot {
+      box-shadow: 0 0 0 0 currentColor;
+      animation: liveDot 2.1s ease-out infinite;
+    }
+    .status-pill.off .dot { animation: none; }
+    @keyframes liveDot {
+      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70%  { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .word-titlebar .status-pill .dot { background: #86efac; }
+    .word-titlebar .status-pill.off .dot { background: #1f1300; }
+
+    /* Elevated + Add New Page pill below the A4 sheet */
+    .add-page-below {
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 14%, transparent);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, box-shadow 0.18s ease, border-style 0.16s ease;
+    }
+    .add-page-below:hover {
+      border-style: solid;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--indigo) 60%, var(--accent)));
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 34%, transparent);
+    }
+    .add-page-below:active { transform: scale(0.96); }
+
+    /* Mode cards subtle lift & glow */
+    .mode-card {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.16s ease;
+    }
+    .mode-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+    .mode-card .mode-icon { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .mode-card:hover .mode-icon { transform: scale(1.08) rotate(-3deg); }
+
     /* Hidden Print Sheet for Reliable PDF Export (no popup blocker!) */
     #printSheet { display: none; }
 
@@ -2420,8 +2642,12 @@
               <button type="button" class="r-btn" data-cmd="insertOrderedList" title="Numbered List">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><path d="M4 6h1v4M4 10h2M4 14h2l-2 3h2"/></svg>
               </button>
-              <button type="button" class="r-btn" data-cmd="outdent" title="Decrease Indent">⇤</button>
-              <button type="button" class="r-btn" data-cmd="indent" title="Increase Indent (Tab)">⇥</button>
+              <button type="button" class="r-btn" data-cmd="outdent" title="Decrease Indent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 8 3 12 7 16"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="18" x2="11" y2="18"/></svg>
+              </button>
+              <button type="button" class="r-btn" data-cmd="indent" title="Increase Indent (Tab)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 3 16"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="18" x2="11" y2="18"/></svg>
+              </button>
             </div>
             <div class="r-group">
               <select class="r-select" id="selSpacing" title="Line Spacing" style="max-width:64px;">
@@ -2453,15 +2679,24 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
                 Add Page
               </button>
-              <button type="button" class="r-btn" id="btnInsertHr" title="Insert Horizontal Divider Line">Line</button>
-              <button type="button" class="r-btn" id="btnInsertDate" title="Insert Today's Hindi Date">Date</button>
+              <button type="button" class="r-btn" id="btnInsertHr" title="Insert Horizontal Divider Line">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/></svg>
+                Line
+              </button>
+              <button type="button" class="r-btn" id="btnInsertDate" title="Insert Today's Hindi Date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Date
+              </button>
             </div>
             <div class="r-group">
               <button type="button" class="r-btn" id="btnFindToggle" title="Find &amp; Replace (Ctrl+F)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 Find
               </button>
-              <button type="button" class="r-btn active" id="btnRulerToggle" title="Show/hide page ruler">Ruler</button>
+              <button type="button" class="r-btn active" id="btnRulerToggle" title="Show/hide page ruler">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+                Ruler
+              </button>
               <select class="r-select" id="selPageZoom" title="Page Zoom" style="max-width:68px;">
                 <option value="0.75">75%</option>
                 <option value="0.9">90%</option>
