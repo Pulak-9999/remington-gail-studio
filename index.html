@@ -2261,6 +2261,133 @@
     .mode-card .mode-icon { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
     .mode-card:hover .mode-icon { transform: scale(1.08) rotate(-3deg); }
 
+    /* Slim Top-Right Menu Dropdown Drawer (Sessions, Themes, Tools, FX, Owner) */
+    .menu-wrap { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+    .menu-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.55);
+      transition: transform 0.14s cubic-bezier(0.22,1,0.36,1), border-color 0.15s ease, box-shadow 0.16s ease;
+    }
+    .menu-toggle-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+    .menu-toggle-btn:active { transform: scale(0.96); }
+    .menu-toggle-btn svg { width: 15px; height: 15px; }
+    .menu-panel {
+      position: fixed;
+      top: 48px;
+      right: 12px;
+      z-index: 90;
+      width: min(318px, calc(100vw - 24px));
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      animation: menuPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes menuPop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .mp-section { display: flex; flex-direction: column; gap: 6px; }
+    .mp-section + .mp-section { padding-top: 9px; border-top: 1px solid var(--border); }
+    .mp-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .mp-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .mp-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .mp-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mp-panel-head strong { font-size: 0.84rem; color: var(--text); }
+    .mp-active-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      white-space: nowrap;
+    }
+
+    /* MS Word Left-Corner Menu Tabs (Home | Insert | Layout) */
+    .word-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(0, 0, 0, 0.16);
+      padding: 2px;
+      border-radius: 8px;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+    .w-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.84);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.13s ease, color 0.13s ease;
+    }
+    .w-tab:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .w-tab.active {
+      background: #fff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+    [data-theme="sakura"] .w-tab.active { color: #b8326a; }
+    [data-theme="snow"] .w-tab.active { color: #0c4a6e; }
+    .word-ribbon.collapsed { display: none !important; }
+    .ribbon-pane.hidden { display: none !important; }
+    .ribbon-pane .quick-chars {
+      border-bottom: none;
+      padding: 3px 2px;
+      background: transparent;
+      flex: 1;
+      min-width: 180px;
+    }
+    body.mode-work header .header-inner { max-width: none; padding: 5px 12px; }
+    header .header-inner { padding: 5px 14px; }
+    .brand-sub { display: none; }
+    .brand-mark { width: 28px; height: 28px; font-size: 1rem; border-radius: 8px; }
+    .brand-text h1 { font-size: 0.9rem; gap: 6px; }
+
     /* Hidden Print Sheet for Reliable PDF Export (no popup blocker!) */
     #printSheet { display: none; }
 
@@ -2367,47 +2494,76 @@
         <div class="brand-text">
           <h1>
             Remington GAIL Studio
-            <span class="brand-tag">Mangal Unicode</span>
             <span class="owner-badge" title="Authenticated &amp; created by Pulak Jain">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               © Pulak Jain
             </span>
           </h1>
-          <div class="brand-sub">Authenticated Edition by Pulak Jain • MP CPCT / MPHC / SSC Hindi Typewriter &amp; Matter Studio</div>
         </div>
       </div>
 
-      <div class="header-mode-nav" aria-label="Switch session">
-        <button type="button" class="hm-btn active" data-mode="work">Kaam Wala (Word)</button>
-        <button type="button" class="hm-btn" data-mode="mphc">MPHC</button>
-        <button type="button" class="hm-btn" data-mode="cpct">CPCT</button>
-        <button type="button" class="hm-btn" data-mode="ssc">SSC</button>
+      <div class="menu-wrap">
+        <span class="mp-active-mode-pill" id="activeModeBadge">Kaam Wala (Word)</span>
+        <button type="button" class="menu-toggle-btn" id="btnMenuToggle" aria-expanded="false" aria-controls="appMenuPanel" title="Open Menu (Sessions, Themes, Keyboard &amp; Tools)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          Menu
+        </button>
       </div>
+    </div>
+  </header>
 
-      <div class="header-actions">
+  <!-- Right-Corner Frosted App Menu Drawer -->
+  <aside class="menu-panel hidden" id="appMenuPanel" aria-label="App Menu">
+    <div class="mp-panel-head">
+      <strong>Menu &amp; Settings</strong>
+      <button type="button" class="btn xs ghost" id="btnMenuClose" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="mp-section">
+      <span class="mp-label">Session / Exam Mode</span>
+      <div class="mp-grid-2">
+        <button type="button" class="hm-btn active" data-mode="work">Kaam Wala (Word)</button>
+        <button type="button" class="hm-btn" data-mode="mphc">MPHC Court (50)</button>
+        <button type="button" class="hm-btn" data-mode="cpct">CPCT Hindi (50)</button>
+        <button type="button" class="hm-btn" data-mode="ssc">SSC Hindi (50)</button>
+      </div>
+    </div>
+
+    <div class="mp-section">
+      <span class="mp-label">Theme &amp; Atmosphere</span>
+      <div class="mp-grid-3">
+        <button type="button" class="seg-btn active" data-theme-btn="sakura" title="Live Sakura blossom theme">🌸 Sakura</button>
+        <button type="button" class="seg-btn" data-theme-btn="snow" title="Live Snowfall winter theme">❄️ Snow</button>
+        <button type="button" class="seg-btn" data-theme-btn="midnight" title="Dark starlight theme">Dark</button>
+        <button type="button" class="seg-btn" data-theme-btn="emerald" title="Clean mint studio">Emerald</button>
+        <button type="button" class="seg-btn" data-theme-btn="paper" title="Warm paper">Paper</button>
+        <button type="button" class="btn xs soft-on" id="btnFxToggle" title="Toggle live falling petals / snow">✨ FX</button>
+      </div>
+    </div>
+
+    <div class="mp-section">
+      <span class="mp-label">Tools &amp; Display</span>
+      <div class="mp-grid-2">
         <button type="button" class="btn sm" id="btnToggleKbd" title="Toggle on-screen Remington GAIL keyboard">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
           Keyboard
         </button>
         <button type="button" class="btn sm" id="btnCheat" title="Open Alt codes &amp; Remington shortcut guide">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          Shortcuts &amp; Alt Codes
+          Alt Codes
         </button>
-        <div class="segmented" aria-label="Font size">
-          <button type="button" class="seg-btn" id="btnFontDown" title="Smaller text">A−</button>
-          <button type="button" class="seg-btn" id="btnFontUp" title="Larger text">A+</button>
-        </div>
-        <div class="segmented" aria-label="Color theme">
-          <button type="button" class="seg-btn active" data-theme-btn="sakura" title="Live Sakura blossom theme">🌸 Sakura</button>
-          <button type="button" class="seg-btn" data-theme-btn="snow" title="Live Snowfall winter theme">❄️ Snow</button>
-          <button type="button" class="seg-btn" data-theme-btn="midnight" title="Dark starlight theme">Dark</button>
-          <button type="button" class="seg-btn" data-theme-btn="emerald" title="Clean mint studio">Emerald</button>
-          <button type="button" class="seg-btn" data-theme-btn="paper" title="Warm paper">Paper</button>
-        </div>
-        <button type="button" class="btn sm soft-on" id="btnFxToggle" title="Toggle live falling petals / snow animation">✨ FX</button>
+      </div>
+      <div class="mp-grid-2">
+        <button type="button" class="btn sm" id="btnFontDown" title="Smaller text">A− Smaller</button>
+        <button type="button" class="btn sm" id="btnFontUp" title="Larger text">A+ Larger</button>
       </div>
     </div>
-  </header>
+
+    <div class="mp-section" style="text-align:center; font-size:0.71rem; color:var(--muted);">
+      <span class="owner-credit" style="justify-content:center;">© <strong>Pulak Jain</strong> • Authenticated Build</span>
+      <span>Mangal Unicode • Remington GAIL Studio</span>
+    </div>
+  </aside>
 
   <main>
     <!-- Mode Cards -->
@@ -2566,40 +2722,35 @@
 
       <!-- RIGHT: MS Word-Style Remington GAIL Document Studio (Kaam Wala) + Exam Editor -->
       <div class="card editor-pane" id="editorCard">
-        <!-- MS Word Title Bar (Kaam Wala Matter mode) -->
+        <!-- MS Word Title + Left-Corner Menu Tabs (Kaam Wala Matter mode) -->
         <div class="word-titlebar" id="wordTitleBar">
           <div class="word-title-left">
             <div class="word-w-badge" title="Microsoft Word-style Hindi Document Editor">W</div>
             <input type="text" class="doc-name-input" id="docFileName" value="hindi-matter" placeholder="Document name" title="File name used when saving PDF or Word" aria-label="Document file name" />
-            <button type="button" class="status-pill" id="statusPillWord" style="cursor:pointer;" title="Click to toggle Remington GAIL / English typing"><span class="dot"></span>Remington GAIL</button>
-            <button type="button" class="wt-btn" id="btnWordDigits" title="Switch digits between Hindi ०-९ and English 0-9">०-९</button>
+            <div class="word-tabs" role="tablist" aria-label="Word menu tabs">
+              <button type="button" class="w-tab active" data-wtab="home" title="Formatting tools (click active tab to collapse for max view)">Home</button>
+              <button type="button" class="w-tab" data-wtab="insert" title="Table, Add Page, Line, Date, Find &amp; Hindi symbols">Insert</button>
+              <button type="button" class="w-tab" data-wtab="layout" title="Line spacing, Margins, Ruler &amp; Zoom">Layout</button>
+            </div>
             <span id="matraBadgeWord"></span>
           </div>
           <div class="toolbar-controls">
-            <button type="button" class="wt-btn" id="btnTitleAddPage" title="Always add a new page below (+ Page)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
-              + Page
-            </button>
+            <button type="button" class="status-pill" id="statusPillWord" style="cursor:pointer;" title="Click to toggle Remington GAIL / English typing"><span class="dot"></span>Remington</button>
+            <button type="button" class="wt-btn" id="btnWordDigits" title="Switch digits between Hindi ०-९ and English 0-9">०-९</button>
+            <button type="button" class="wt-btn" id="btnTitleAddPage" title="Add a new page below (+ Page)">+ Page</button>
             <button type="button" class="wt-btn" id="btnToggleExpand" title="Expand Word page to full width or return to Split View">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               <span id="expandLabel">Full Page</span>
             </button>
-            <button type="button" class="wt-btn solid" id="btnSaveDocx" title="Download real Microsoft Word .docx file with full formatting">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              .docx
-            </button>
+            <button type="button" class="wt-btn solid" id="btnSaveDocx" title="Download real Microsoft Word .docx file">.docx</button>
             <button type="button" class="wt-btn" id="btnSaveDoc" title="Download classic Word .doc file">.doc</button>
-            <button type="button" class="wt-btn" id="btnSavePdf" title="Save / Print crisp A4 PDF">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              PDF
-            </button>
+            <button type="button" class="wt-btn" id="btnSavePdf" title="Save / Print crisp A4 PDF">PDF</button>
           </div>
         </div>
 
-        <!-- MS Word 2-Row Formatting Ribbon (Kaam Wala Matter mode) -->
+        <!-- MS Word Single-Row Tabbed Ribbon (click active tab to collapse for huge page view!) -->
         <div class="word-ribbon" id="wordRibbon" role="toolbar" aria-label="Word formatting ribbon">
-          <!-- Row 1: Undo/Redo, Style, Font, Size, B/I/U/S, Color, Clear -->
-          <div class="ribbon-row">
+          <!-- HOME TAB -->
+          <div class="ribbon-row ribbon-pane" data-wpane="home">
             <div class="r-group">
               <button type="button" class="r-btn" id="btnWordUndo" title="Undo (Ctrl+Z)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
@@ -2609,13 +2760,13 @@
               </button>
             </div>
             <div class="r-group">
-              <select class="r-select" id="selBlock" title="Paragraph style" style="max-width:104px;">
+              <select class="r-select" id="selBlock" title="Paragraph style" style="max-width:96px;">
                 <option value="P">Normal</option>
                 <option value="H1">Heading 1</option>
                 <option value="H2">Heading 2</option>
                 <option value="BLOCKQUOTE">Quote</option>
               </select>
-              <select class="r-select" id="selFont" title="Hindi / Document Font Family">
+              <select class="r-select" id="selFont" title="Hindi / Document Font Family" style="max-width:132px;">
                 <option value="'Noto Sans Devanagari', 'Mangal', sans-serif">Noto Devanagari</option>
                 <option value="'Mangal', 'Noto Sans Devanagari', sans-serif">Mangal</option>
                 <option value="'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif">Kohinoor Deva</option>
@@ -2627,7 +2778,7 @@
                 <option value="'Georgia', 'Noto Sans Devanagari', serif">Georgia</option>
                 <option value="'Arial', 'Noto Sans Devanagari', sans-serif">Arial</option>
               </select>
-              <select class="r-select" id="selSize" title="Font Size (pt)" style="max-width:66px;">
+              <select class="r-select" id="selSize" title="Font Size (pt)" style="max-width:62px;">
                 <option value="10">10 pt</option>
                 <option value="11">11 pt</option>
                 <option value="12">12 pt</option>
@@ -2658,10 +2809,6 @@
               </label>
               <button type="button" class="r-btn" id="btnClearFmt" title="Clear formatting">Clear</button>
             </div>
-          </div>
-
-          <!-- Row 2: Align, Lists, Indent, Line Spacing, Margins, Table, Page Break, Date, Find, Ruler, Zoom -->
-          <div class="ribbon-row">
             <div class="r-group">
               <button type="button" class="r-btn" data-cmd="justifyLeft" title="Align Left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
@@ -2690,21 +2837,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 3 16"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="18" x2="11" y2="18"/></svg>
               </button>
             </div>
-            <div class="r-group">
-              <select class="r-select" id="selSpacing" title="Line Spacing" style="max-width:64px;">
-                <option value="1.15">1.15×</option>
-                <option value="1.35">1.35×</option>
-                <option value="1.5" selected>1.5×</option>
-                <option value="1.8">1.8×</option>
-                <option value="2.0">2.0×</option>
-              </select>
-              <select class="r-select" id="selMargin" title="A4 Page Margins" style="max-width:96px;">
-                <option value="normal" selected>Normal</option>
-                <option value="narrow">Narrow</option>
-                <option value="wide">Wide</option>
-                <option value="legal">Court Legal</option>
-              </select>
-            </div>
+          </div>
+
+          <!-- INSERT TAB (Table, Add Page, Line, Date, Find & Hindi Quick Insert chips) -->
+          <div class="ribbon-row ribbon-pane hidden" data-wpane="insert">
             <div class="r-group">
               <div class="table-picker-wrap">
                 <button type="button" class="r-btn" id="btnInsertTable" title="Insert Table">
@@ -2728,17 +2864,42 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 Date
               </button>
-            </div>
-            <div class="r-group">
               <button type="button" class="r-btn" id="btnFindToggle" title="Find &amp; Replace (Ctrl+F)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 Find
               </button>
+            </div>
+            <div class="r-group" id="insertQuickHost" style="border-right:none; flex:1; min-width:0;"></div>
+          </div>
+
+          <!-- LAYOUT TAB (Spacing, Margins, Ruler, Zoom) -->
+          <div class="ribbon-row ribbon-pane hidden" data-wpane="layout">
+            <div class="r-group">
+              <span style="font-size:0.7rem; font-weight:700; color:var(--muted); margin-right:3px;">Spacing</span>
+              <select class="r-select" id="selSpacing" title="Line Spacing" style="max-width:72px;">
+                <option value="1.15">1.15×</option>
+                <option value="1.35">1.35×</option>
+                <option value="1.5" selected>1.5×</option>
+                <option value="1.8">1.8×</option>
+                <option value="2.0">2.0×</option>
+              </select>
+            </div>
+            <div class="r-group">
+              <span style="font-size:0.7rem; font-weight:700; color:var(--muted); margin-right:3px;">Margins</span>
+              <select class="r-select" id="selMargin" title="A4 Page Margins" style="max-width:104px;">
+                <option value="normal" selected>Normal</option>
+                <option value="narrow">Narrow</option>
+                <option value="wide">Wide</option>
+                <option value="legal">Court Legal</option>
+              </select>
+            </div>
+            <div class="r-group">
               <button type="button" class="r-btn active" id="btnRulerToggle" title="Show/hide page ruler">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
                 Ruler
               </button>
-              <select class="r-select" id="selPageZoom" title="Page Zoom" style="max-width:68px;">
+              <span style="font-size:0.7rem; font-weight:700; color:var(--muted); margin-left:6px; margin-right:2px;">Zoom</span>
+              <select class="r-select" id="selPageZoom" title="Page Zoom" style="max-width:72px;">
                 <option value="0.75">75%</option>
                 <option value="0.9">90%</option>
                 <option value="1" selected>100%</option>
@@ -6021,11 +6182,79 @@
         catch { toast('Copy blocked by browser', 'err'); }
       });
 
+      // Init right-corner Menu drawer + MS Word left-corner tabs (Home / Insert / Layout)
+      const menuPanel = document.getElementById('appMenuPanel');
+      const btnMenuToggle = document.getElementById('btnMenuToggle');
+      function closeMenu() {
+        menuPanel.classList.add('hidden');
+        btnMenuToggle.setAttribute('aria-expanded', 'false');
+      }
+      btnMenuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = menuPanel.classList.toggle('hidden');
+        btnMenuToggle.setAttribute('aria-expanded', String(!open));
+      });
+      document.getElementById('btnMenuClose').addEventListener('click', closeMenu);
+      document.addEventListener('click', (e) => {
+        if (!menuPanel.classList.contains('hidden') && !e.target.closest('#appMenuPanel') && !e.target.closest('#btnMenuToggle')) {
+          closeMenu();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menuPanel.classList.contains('hidden')) closeMenu();
+      });
+
+      // Move Quick Insert Hindi bar cleanly inside Insert tab in Word mode, back above Exam textarea in Exam mode!
+      const quickCharsBar = document.querySelector('.quick-chars');
+      const insertQuickHost = document.getElementById('insertQuickHost');
+      const examHeaderEl = document.getElementById('examHeader');
+      function placeQuickChars(isWork) {
+        if (!quickCharsBar) return;
+        if (isWork && insertQuickHost) insertQuickHost.appendChild(quickCharsBar);
+        else if (examHeaderEl && examHeaderEl.parentNode) examHeaderEl.parentNode.insertBefore(quickCharsBar, examHeaderEl.nextSibling);
+      }
+
+      // Word left-corner menu tabs (click active tab again to collapse ribbon for max page view!)
+      let activeWordTab = 'home';
+      document.querySelectorAll('.w-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.wtab;
+          if (activeWordTab === target && !el.wordRibbon.classList.contains('collapsed')) {
+            el.wordRibbon.classList.add('collapsed');
+            tab.classList.remove('active');
+            return;
+          }
+          activeWordTab = target;
+          el.wordRibbon.classList.remove('collapsed');
+          document.querySelectorAll('.w-tab').forEach(t => t.classList.toggle('active', t.dataset.wtab === target));
+          document.querySelectorAll('.ribbon-pane').forEach(p => p.classList.toggle('hidden', p.dataset.wpane !== target));
+        });
+      });
+
+      // Wrap switchMode to sync activeModeBadge, close Menu, and relocate Quick Insert bar!
+      const _origSwitchMode = switchMode;
+      const MODE_LABELS = { work: 'Kaam Wala (Word)', mphc: 'MPHC Court (50)', cpct: 'CPCT Hindi (50)', ssc: 'SSC Hindi (50)' };
+      function syncModeChrome(m) {
+        const b = document.getElementById('activeModeBadge');
+        if (b) b.textContent = MODE_LABELS[m] || m;
+        placeQuickChars(m === 'work');
+        closeMenu();
+      }
+      document.querySelectorAll('.mode-card, .hm-btn').forEach(card => {
+        card.addEventListener('click', () => syncModeChrome(card.dataset.mode));
+      });
+      // Close menu after clicking tools inside menu
+      ['btnToggleKbd', 'btnCheat'].forEach(id => {
+        const node = document.getElementById(id);
+        if (node) node.addEventListener('click', closeMenu);
+      });
+
       // Init saved theme (default to dreamy Sakura blossom!) & mode
       setTheme(safeGet('rg_theme_v2', 'sakura'));
       el.docFileName.value = safeGet('rg_filename_v2', 'hindi-matter');
       el.docFileName.addEventListener('input', () => safeSet('rg_filename_v2', el.docFileName.value));
       switchMode('work');
+      syncModeChrome('work');
     })();
   </script>
 </body>
