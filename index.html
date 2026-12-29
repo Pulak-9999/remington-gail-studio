@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="emerald">
+<html lang="hi" data-theme="sakura">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,77 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root, [data-theme="emerald"] {
+    :root, [data-theme="sakura"] {
+      --bg: #fdf1f5;
+      --bg-grad:
+        radial-gradient(ellipse at 0% 0%, rgba(255, 168, 200, 0.42), transparent 46%),
+        radial-gradient(ellipse at 100% 10%, rgba(216, 180, 254, 0.34), transparent 44%),
+        radial-gradient(ellipse at 55% 100%, rgba(254, 215, 226, 0.50), transparent 52%),
+        linear-gradient(160deg, #fff5f8 0%, #fcebf2 48%, #f4eefc 100%);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-2: rgba(255, 248, 251, 0.90);
+      --surface-3: rgba(252, 231, 240, 0.78);
+      --border: rgba(235, 185, 206, 0.75);
+      --border-strong: #dfa6be;
+      --text: #2a1824;
+      --text-soft: #5c3a4e;
+      --muted: #8a6178;
+      --accent: #d94680;
+      --accent-hover: #be326b;
+      --accent-soft: rgba(217, 70, 128, 0.12);
+      --accent-ink: #ffffff;
+      --indigo: #7c3aed;
+      --indigo-soft: rgba(124, 58, 237, 0.11);
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.11);
+      --ok: #0f766e;
+      --ok-soft: rgba(15, 118, 110, 0.11);
+      --shadow-sm: 0 2px 8px rgba(185, 65, 115, 0.08);
+      --shadow-md: 0 10px 30px rgba(185, 65, 115, 0.11), 0 1px 3px rgba(42, 24, 36, 0.05);
+      --shadow-lg: 0 20px 54px rgba(120, 35, 75, 0.22);
+      --key-bg: #fffafd;
+      --key-border: #ebd0dd;
+      --key-shadow: 0 2px 0 #e0bed0;
+    }
+
+    [data-theme="snow"] {
+      --bg: #eaf3fb;
+      --bg-grad:
+        radial-gradient(ellipse at 12% 0%, rgba(125, 211, 252, 0.42), transparent 46%),
+        radial-gradient(ellipse at 88% 8%, rgba(165, 180, 252, 0.36), transparent 44%),
+        radial-gradient(ellipse at 50% 100%, rgba(186, 230, 253, 0.48), transparent 50%),
+        linear-gradient(165deg, #0f1d36 0%, #172b4d 42%, #1d3557 100%);
+      --surface: rgba(20, 34, 61, 0.80);
+      --surface-2: rgba(25, 43, 76, 0.86);
+      --surface-3: rgba(38, 62, 102, 0.72);
+      --border: rgba(148, 197, 255, 0.26);
+      --border-strong: rgba(148, 197, 255, 0.45);
+      --text: #f0f7ff;
+      --text-soft: #cbdcf5;
+      --muted: #8fb0d8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --accent-ink: #071929;
+      --indigo: #a78bfa;
+      --indigo-soft: rgba(167, 139, 250, 0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.18);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --shadow-sm: 0 2px 10px rgba(4, 12, 28, 0.32);
+      --shadow-md: 0 12px 32px rgba(4, 12, 28, 0.42);
+      --shadow-lg: 0 22px 58px rgba(2, 8, 20, 0.6);
+      --key-bg: rgba(28, 48, 84, 0.92);
+      --key-border: rgba(148, 197, 255, 0.28);
+      --key-shadow: 0 2px 0 #091529;
+    }
+
+    [data-theme="emerald"] {
       --bg: #f3f6f4;
       --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 122, 87, 0.08), transparent 42%),
                  radial-gradient(circle at 90% 8%, rgba(79, 70, 229, 0.07), transparent 40%);
@@ -230,12 +300,13 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 7px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
+      white-space: nowrap;
+      transition: background 0.14s ease;
     }
 
     .seg-btn:hover { color: var(--text); }
@@ -320,21 +391,26 @@
     }
 
     /* Full-Window Desktop Mode for Kaam Wala Matter */
-    body.mode-work { overflow: hidden; }
-    @media (max-width: 960px) { body.mode-work { overflow: auto; } }
+    body.mode-work { height: 100vh; overflow: hidden; }
+    @media (max-width: 1024px) { body.mode-work { height: auto; overflow: auto; } }
     body.mode-work header .header-inner {
       max-width: none;
-      padding: 6px 14px;
-      gap: 8px;
+      padding: 6px 12px;
+      gap: 6px;
     }
     body.mode-work .brand-sub { display: none; }
-    body.mode-work .brand-mark { width: 30px; height: 30px; font-size: 1.05rem; border-radius: 8px; }
-    body.mode-work .brand-text h1 { font-size: 0.94rem; }
+    body.mode-work .brand-mark { width: 28px; height: 28px; font-size: 1rem; border-radius: 8px; }
+    body.mode-work .brand-text h1 { font-size: 0.9rem; gap: 6px; }
+    body.mode-work .header-actions { gap: 5px; }
+    body.mode-work .header-actions .btn.sm { padding: 5px 8px; font-size: 0.72rem; }
+    body.mode-work .header-actions .seg-btn { padding: 4px 7px; font-size: 0.71rem; }
     body.mode-work main {
       max-width: none;
-      padding: 8px 10px 10px;
+      padding: 7px 10px 8px;
       gap: 8px;
-      height: calc(100vh - 46px);
+      flex: 1;
+      min-height: 0;
+      height: auto;
       overflow: hidden;
     }
     @media (max-width: 960px) {
@@ -579,19 +655,21 @@
 
     .passage {
       font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Mangal', sans-serif;
-      font-size: 1.32rem;
-      line-height: 2.05;
+      font-size: 1.28rem;
+      line-height: 2.02;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 14px 16px;
-      max-height: 195px;
+      max-height: 225px;
       overflow-y: auto;
       display: flex;
       flex-wrap: wrap;
       gap: 2px 6px;
       scroll-behavior: smooth;
+      transition: max-height 0.22s ease;
     }
+    .passage.tall { max-height: 460px; }
 
     .w {
       padding: 1px 5px;
@@ -874,11 +952,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+      flex-wrap: wrap;
     }
-    .word-titlebar::-webkit-scrollbar { display: none; }
+    .word-titlebar .toolbar-controls { flex-wrap: nowrap; gap: 4px; }
+    .word-titlebar .status-pill { white-space: nowrap; flex-shrink: 0; padding: 3px 8px; font-size: 0.71rem; }
+    .word-titlebar .wt-btn { padding: 4px 7px; font-size: 0.72rem; }
+    [data-theme="sakura"] .word-titlebar {
+      background: linear-gradient(90deg, #b8326a 0%, #db4c87 55%, #8b5cf6 100%);
+    }
+    [data-theme="snow"] .word-titlebar {
+      background: linear-gradient(90deg, #0c4a6e 0%, #0284c7 58%, #6366f1 100%);
+    }
     [data-theme="emerald"] .word-titlebar {
       background: linear-gradient(90deg, #0d5e43, #0f7a57);
     }
@@ -1828,6 +1912,98 @@
       .app-watermark-layer { display: none !important; }
     }
 
+    /* Live Animated Atmosphere Layers (Sakura Trees + Falling Petals + Snowfall — APP ONLY, never on print!) */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.78;
+    }
+    .sakura-tree-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    [data-theme="sakura"] .sakura-tree-layer { opacity: 0.56; }
+    .sakura-branch-left {
+      position: absolute;
+      top: 40px;
+      left: -14px;
+      width: min(280px, 26vw);
+      height: auto;
+      filter: drop-shadow(0 6px 16px rgba(217, 70, 128, 0.16));
+      transform-origin: top left;
+      animation: branchSway 7s ease-in-out infinite alternate;
+    }
+    .sakura-branch-right {
+      position: absolute;
+      bottom: -8px;
+      right: -14px;
+      width: min(260px, 24vw);
+      height: auto;
+      filter: drop-shadow(0 -6px 16px rgba(168, 85, 247, 0.14));
+      transform-origin: bottom right;
+      animation: branchSwayR 8.5s ease-in-out infinite alternate;
+    }
+    @keyframes branchSway {
+      from { transform: rotate(-1.2deg) translateY(0px); }
+      to   { transform: rotate(1.6deg) translateY(4px); }
+    }
+    @keyframes branchSwayR {
+      from { transform: rotate(1.2deg) translateY(0px); }
+      to   { transform: rotate(-1.5deg) translateY(-4px); }
+    }
+    .snow-hills-layer {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 150px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    [data-theme="snow"] .snow-hills-layer { opacity: 1; }
+
+    [data-theme="sakura"] .word-desk {
+      background-color: #f9e8f0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Ctext x='24' y='100' transform='rotate(-20 150 90)' fill='%23b8326a' fill-opacity='0.065' font-family='Inter,Arial,sans-serif' font-size='16' font-weight='800' letter-spacing='2.5'%3E%C2%A9 PULAK JAIN%3C/text%3E%3Ctext x='44' y='117' transform='rotate(-20 150 90)' fill='%237c3aed' fill-opacity='0.06' font-family='Inter,Arial,sans-serif' font-size='8' font-weight='700' letter-spacing='2'%3EORIGINAL APP BUILD%3C/text%3E%3C/svg%3E"),
+        radial-gradient(rgba(217, 70, 128, 0.14) 1.2px, transparent 1.2px);
+    }
+    [data-theme="snow"] .word-desk {
+      background-color: #0e1d36;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180'%3E%3Ctext x='24' y='100' transform='rotate(-20 150 90)' fill='%23bae6fd' fill-opacity='0.08' font-family='Inter,Arial,sans-serif' font-size='16' font-weight='800' letter-spacing='2.5'%3E%C2%A9 PULAK JAIN%3C/text%3E%3Ctext x='44' y='117' transform='rotate(-20 150 90)' fill='%2338bdf8' fill-opacity='0.08' font-family='Inter,Arial,sans-serif' font-size='8' font-weight='700' letter-spacing='2'%3EORIGINAL APP BUILD%3C/text%3E%3C/svg%3E"),
+        radial-gradient(rgba(186, 230, 253, 0.14) 1.1px, transparent 1.1px);
+    }
+    [data-theme="sakura"] .word-page .page-break { background: #f8e2ec; border-color: rgba(217, 70, 128, 0.25); }
+    [data-theme="snow"] .word-page .page-break { background: #0e1d36; color: #bae6fd; border-color: rgba(148, 197, 255, 0.25); }
+    [data-theme="snow"] .ruler-track { background: #172b4d; border-color: #35588a; color: #9ec5f0; }
+    [data-theme="sakura"] .brand-mark { box-shadow: 0 4px 16px rgba(217, 70, 128, 0.36); }
+    [data-theme="snow"] .brand-mark { box-shadow: 0 4px 16px rgba(56, 189, 248, 0.36); }
+    .card, header, .toolbar, .mode-card {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @media print {
+      #fxCanvas, .sakura-tree-layer, .snow-hills-layer, .app-watermark-layer { display: none !important; }
+    }
+    /* Ensure smooth natural page scrolling on tablets so added pages are always easy to reach! */
+    @media (max-width: 1024px) {
+      body.mode-work { overflow: auto !important; }
+      body.mode-work main { height: auto !important; overflow: visible !important; }
+      body.mode-work .doc-pane { height: 420px; min-height: 360px; }
+      body.mode-work .workspace.split .editor-pane { height: auto !important; min-height: 680px; }
+      body.mode-work .word-desk { min-height: 540px; overflow: visible; }
+    }
+
     /* Hidden Print Sheet for Reliable PDF Export (no popup blocker!) */
     #printSheet { display: none; }
 
@@ -1883,6 +2059,49 @@
     </div>
   </noscript>
 
+  <!-- Live Animated Backdrop (Sakura Trees + Falling Petals + Snowfall — APP UI ONLY, never prints!) -->
+  <div class="sakura-tree-layer" aria-hidden="true">
+    <svg class="sakura-branch-left" viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 18 Q95 36 168 88 T335 128 Q390 132 435 110" stroke="#6b3e4e" stroke-width="11" stroke-linecap="round"/>
+      <path d="M88 44 Q138 96 155 170" stroke="#7d495b" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M188 94 Q246 58 310 56" stroke="#7d495b" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M240 112 Q295 162 340 198" stroke="#855164" stroke-width="4.5" stroke-linecap="round"/>
+      <g opacity="0.95">
+        <circle cx="88" cy="40" r="24" fill="#ffb7d1"/><circle cx="72" cy="54" r="17" fill="#ffd6e5"/><circle cx="108" cy="26" r="18" fill="#ff9cc2"/>
+        <circle cx="158" cy="84" r="28" fill="#ffc4da"/><circle cx="182" cy="64" r="20" fill="#ff9bc0"/><circle cx="136" cy="96" r="19" fill="#ffe1ec"/>
+        <circle cx="156" cy="166" r="21" fill="#ffb3ce"/><circle cx="140" cy="150" r="14" fill="#ffe4ef"/><circle cx="174" cy="176" r="15" fill="#ff93ba"/>
+        <circle cx="242" cy="106" r="26" fill="#ffc8dc"/><circle cx="272" cy="70" r="22" fill="#ffabc8"/><circle cx="308" cy="56" r="19" fill="#ffd9e7"/>
+        <circle cx="332" cy="126" r="25" fill="#ffb0cd"/><circle cx="356" cy="112" r="17" fill="#ffe3ee"/><circle cx="395" cy="118" r="18" fill="#ffa1c5"/>
+        <circle cx="430" cy="108" r="15" fill="#ffd1e2"/><circle cx="304" cy="166" r="19" fill="#ffb9d2"/><circle cx="336" cy="196" r="16" fill="#ffdce9"/>
+        <circle cx="40" cy="24" r="22" fill="#ffa7c7"/><circle cx="206" cy="84" r="18" fill="#fff0f5"/><circle cx="288" cy="122" r="16" fill="#fff0f5"/>
+      </g>
+      <g fill="#f43f85" opacity="0.55">
+        <circle cx="88" cy="40" r="4"/><circle cx="158" cy="84" r="5"/><circle cx="242" cy="106" r="4.5"/><circle cx="332" cy="126" r="4"/><circle cx="308" cy="56" r="3.5"/><circle cx="156" cy="166" r="3.5"/>
+      </g>
+    </svg>
+    <svg class="sakura-branch-right" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M430 236 Q315 215 235 162 T82 128" stroke="#6b3e4e" stroke-width="10" stroke-linecap="round"/>
+      <path d="M300 202 Q256 144 242 86" stroke="#7d495b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M190 148 Q138 182 88 190" stroke="#855164" stroke-width="4.5" stroke-linecap="round"/>
+      <g opacity="0.93">
+        <circle cx="348" cy="216" r="26" fill="#ffb7d1"/><circle cx="318" cy="198" r="22" fill="#ffd8e6"/><circle cx="294" cy="216" r="18" fill="#ff9cc2"/>
+        <circle cx="246" cy="158" r="28" fill="#ffc5db"/><circle cx="242" cy="92" r="22" fill="#ffabc8"/><circle cx="222" cy="116" r="18" fill="#ffe1ec"/>
+        <circle cx="176" cy="144" r="24" fill="#ffb4cf"/><circle cx="116" cy="134" r="21" fill="#ffd4e4"/><circle cx="84" cy="126" r="16" fill="#ffa3c6"/>
+        <circle cx="116" cy="184" r="18" fill="#ffcbe0"/><circle cx="88" cy="190" r="14" fill="#ffe7f0"/>
+        <circle cx="268" cy="130" r="16" fill="#fff0f5"/><circle cx="198" cy="138" r="14" fill="#fff0f5"/>
+      </g>
+      <g fill="#f43f85" opacity="0.5">
+        <circle cx="348" cy="216" r="4"/><circle cx="246" cy="158" r="4.5"/><circle cx="176" cy="144" r="4"/><circle cx="242" cy="92" r="3.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="snow-hills-layer" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" style="width:100%;height:100%;">
+      <path d="M0 110 Q240 45 490 100 T1020 82 Q1260 40 1440 96 L1440 160 L0 160 Z" fill="rgba(224,242,254,0.22)"/>
+      <path d="M0 128 Q320 75 680 122 T1440 112 L1440 160 L0 160 Z" fill="rgba(240,249,255,0.34)"/>
+    </svg>
+  </div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <div class="app-watermark-layer" aria-hidden="true"></div>
   <header>
     <div class="header-inner">
@@ -1922,10 +2141,13 @@
           <button type="button" class="seg-btn" id="btnFontUp" title="Larger text">A+</button>
         </div>
         <div class="segmented" aria-label="Color theme">
-          <button type="button" class="seg-btn active" data-theme-btn="emerald">Emerald</button>
-          <button type="button" class="seg-btn" data-theme-btn="paper">Paper</button>
-          <button type="button" class="seg-btn" data-theme-btn="midnight">Dark</button>
+          <button type="button" class="seg-btn active" data-theme-btn="sakura" title="Live Sakura blossom theme">🌸 Sakura</button>
+          <button type="button" class="seg-btn" data-theme-btn="snow" title="Live Snowfall winter theme">❄️ Snow</button>
+          <button type="button" class="seg-btn" data-theme-btn="midnight" title="Dark starlight theme">Dark</button>
+          <button type="button" class="seg-btn" data-theme-btn="emerald" title="Clean mint studio">Emerald</button>
+          <button type="button" class="seg-btn" data-theme-btn="paper" title="Warm paper">Paper</button>
         </div>
+        <button type="button" class="btn sm soft-on" id="btnFxToggle" title="Toggle live falling petals / snow animation">✨ FX</button>
       </div>
     </div>
   </header>
@@ -2008,6 +2230,7 @@
           <span class="card-subtitle" id="passageIndex">1 / 3</span>
         </div>
         <div class="toolbar-controls">
+          <button type="button" class="btn sm" id="btnExpandPassage" title="Expand or collapse passage height">Expand View</button>
           <button type="button" class="btn sm" id="btnPaste">Paste Custom Matter</button>
           <button type="button" class="btn sm" id="btnNext">Next Passage →</button>
         </div>
@@ -2090,6 +2313,10 @@
             <span id="matraBadgeWord"></span>
           </div>
           <div class="toolbar-controls">
+            <button type="button" class="wt-btn" id="btnTitleAddPage" title="Always add a new page below (+ Page)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+              + Page
+            </button>
             <button type="button" class="wt-btn" id="btnToggleExpand" title="Expand Word page to full width or return to Split View">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               <span id="expandLabel">Full Page</span>
@@ -2613,19 +2840,20 @@
 
       const PASSAGES = {
         mphc: [
-          'न्यायालय परिसर में सभी कर्मचारियों को निर्धारित समय पर उपस्थित होना अनिवार्य है। किसी भी प्रकार के दस्तावेज को प्रस्तुत करने से पहले उसकी भली-भांति जांच कर ली जानी चाहिए और संबंधित अधिकारी के हस्ताक्षर प्राप्त करना आवश्यक है। आदेश की प्रतिलिपि दोनों पक्षों को नियमानुसार प्रेषित की जाए तथा अगली सुनवाई की तिथि पर पक्षकार स्वयं अथवा अपने अधिवक्ता के माध्यम से उपस्थित रहें।',
-          'आवेदक ने अपने प्रार्थना पत्र में यह स्पष्ट रूप से उल्लेख किया है कि उसे निर्धारित समय सीमा के भीतर प्रमाण पत्र उपलब्ध नहीं कराया गया। इस विषय में कार्यालय द्वारा आवश्यक कार्यवाही प्रारंभ कर दी गई है तथा संपूर्ण प्रकरण का परीक्षण कर शीघ्र ही अंतिम निर्णय पारित किया जाएगा। संबंधित लिपिक को निर्देशित किया जाता है कि पत्रावली को सुरक्षित रखें।',
-          'वादी द्वारा प्रस्तुत साक्ष्यों एवं गवाहों के बयानों का गंभीरतापूर्वक अवलोकन किया गया। अभिलेखों से यह प्रमाणित होता है कि प्रतिवादी ने समझौते की शर्तों का पालन समय पर नहीं किया। अतः न्यायालय इस निष्कर्ष पर पहुंचता है कि दावा आंशिक रूप से स्वीकार किए जाने योग्य है और आदेश की पालना तीन माह के भीतर सुनिश्चित की जाए।'
+          'माननीय न्यायालय के समक्ष प्रस्तुत प्रकरण में वादी की ओर से अधिवक्ता उपस्थित रहे तथा प्रतिवादी की ओर से भी लिखित जवाब एवं आवश्यक दस्तावेज पेश किए गए। न्यायालय परिसर में सभी कर्मचारियों को निर्धारित समय पर उपस्थित होना अनिवार्य है और किसी भी प्रकार के दस्तावेज को प्रस्तुत करने से पहले उसकी भली-भांति जांच कर ली जानी चाहिए तथा संबंधित अधिकारी के हस्ताक्षर प्राप्त करना आवश्यक है। अभिलेखों के अवलोकन से यह तथ्य स्पष्ट होता है कि आवेदक ने दिनांक १५ मार्च को अपना प्रार्थना पत्र पंजीकृत डाक के माध्यम से कार्यालय में प्रेषित किया था, किंतु निर्धारित समय सीमा के भीतर उसे प्रमाणित प्रतिलिपि उपलब्ध नहीं कराई गई। प्रतिवादी पक्ष द्वारा अपने उत्तर में यह तर्क प्रस्तुत किया गया कि संबंधित पत्रावली अभिलेख कक्ष में स्थानांतरण प्रक्रिया के अंतर्गत होने के कारण विलंब उत्पन्न हुआ, किंतु इस संबंध में कोई ठोस साक्ष्य अथवा रजिस्टर प्रविष्टि न्यायालय के समक्ष प्रस्तुत नहीं की गई। अतः समस्त तथ्यों, परिस्थितियों एवं उभयपक्ष के तर्कों पर गंभीरतापूर्वक विचार करने के उपरांत न्यायालय इस निष्कर्ष पर पहुंचता है कि आवेदक का प्रार्थना पत्र आंशिक रूप से स्वीकार किए जाने योग्य है। संबंधित लिपिक को निर्देशित किया जाता है कि वह पत्रावली को पूर्ण रूप से सुरक्षित रखते हुए आगामी पंद्रह दिवस के भीतर नियमानुसार कार्यवाही संपादित करे और आदेश की प्रमाणित प्रतिलिपि दोनों पक्षों को निःशुल्क प्रेषित की जाए। अगली सुनवाई की तिथि पर पक्षकार स्वयं अथवा अपने अधिवक्ता के माध्यम से अनिवार्य रूप से उपस्थित रहें, अन्यथा नियमानुसार एकपक्षीय कार्यवाही पर विचार किया जाएगा। यह आदेश आज खुले न्यायालय में हस्ताक्षरित एवं उद्घोषित किया गया।',
+          'आवेदक ने दंड प्रक्रिया संहिता के अंतर्गत अपना आवेदन पत्र प्रस्तुत करते हुए यह निवेदन किया है कि उसे प्रकरण में झूठे रूप से फंसाया गया है तथा वह अपने परिवार का एकमात्र भरण-पोषण करने वाला सदस्य है। आवेदन में यह भी उल्लेख किया गया है कि वह एक स्थानीय प्रतिष्ठान में नियमित रूप से कार्यरत है और उसका कोई पूर्व आपराधिक इतिहास नहीं है। शासकीय अधिवक्ता द्वारा आवेदन का विरोध करते हुए तर्क दिया गया कि मामले की विवेचना अभी प्रारंभिक चरण में है तथा आरोप की गंभीरता को देखते हुए राहत प्रदान किया जाना उचित नहीं होगा। न्यायालय ने दोनों पक्षों के अधिवक्ताओं की बहस ध्यानपूर्वक सुनी एवं केस डायरी का सूक्ष्म परीक्षण किया। उपलब्ध साक्ष्यों, गवाहों के प्रारंभिक कथनों तथा जप्ती पत्रक के अवलोकन से यह प्रतीत होता है कि प्रस्तुत प्रकरण में विचारण समाप्त होने में पर्याप्त समय लगने की संभावना है। अतः न्यायालय न्यायहित में यह उचित समझता है कि आवेदक को कुछ निर्धारित शर्तों के अधीन अस्थायी राहत प्रदान की जाए। आवेदक को निर्देशित किया जाता है कि वह प्रत्येक सुनवाई तिथि पर न्यायालय के समक्ष नियमित रूप से उपस्थित रहेगा, साक्षियों को किसी भी प्रकार से प्रभावित नहीं करेगा तथा बिना पूर्व अनुमति के राज्य की सीमा से बाहर प्रस्थान नहीं करेगा। किसी भी शर्त का उल्लंघन पाए जाने की स्थिति में यह आदेश स्वतः निरस्त माना जाएगा और विधि अनुसार कठोर कार्यवाही प्रारंभ की जाएगी। आदेश की एक प्रति संबंधित थाने को सूचनार्थ भेजी जाए तथा प्रकरण को आगामी कार्यवाही हेतु सूचीबद्ध किया जाए।',
+          'कार्यालय जिला एवं सत्र न्यायाधीश द्वारा समस्त अधीनस्थ न्यायालयों एवं प्रशासनिक शाखाओं के लिए यह परिपत्र जारी किया जाता है कि डिजिटल अभिलेख प्रबंधन प्रणाली के अंतर्गत सभी लंबित प्रकरणों की अद्यतन प्रविष्टि अनिवार्य रूप से पूर्ण की जाए। निरीक्षण के दौरान यह पाया गया है कि अनेक शाखाओं में दैनिक कार्य पंजिका तथा आदेश पत्रिकाओं का संधारण निर्धारित प्रारूप के अनुसार नहीं किया जा रहा है, जिससे प्रकरणों के त्वरित निराकरण में अनावश्यक बाधा उत्पन्न हो रही है। सभी प्रभारी अधिकारियों को आदेशित किया जाता है कि वे प्रत्येक शुक्रवार को सायंकाल तक अपने अधीनस्थ कर्मचारियों द्वारा संपादित कार्यों की समीक्षा रिपोर्ट प्रस्तुत करें। इसके अतिरिक्त आवेदकों द्वारा प्रस्तुत नकल आवेदनों का निराकरण प्राथमिकता के आधार पर किया जाए ताकि जनसामान्य को न्यायालयीन सेवाओं का समय पर लाभ प्राप्त हो सके। जो कर्मचारी अपने दायित्वों के निर्वहन में लापरवाही अथवा अनुशासनहीनता का प्रदर्शन करेंगे, उनके विरुद्ध सेवा नियमों के अंतर्गत विभागीय कार्यवाही प्रस्तावित की जाएगी। साथ ही उत्कृष्ट एवं समयबद्ध कार्य करने वाले कर्मचारियों को वार्षिक मूल्यांकन में विशेष प्रोत्साहन प्रदान किया जाएगा। सभी शाखा प्रमुख इस परिपत्र की प्रति अपने सूचना पटल पर चस्पा करें तथा प्रत्येक कर्मचारी से इसकी पावती प्राप्त कर प्रशासन शाखा में सुरक्षित जमा करवाना सुनिश्चित करें। इस आदेश का पालन तत्काल प्रभाव से किया जाना अनिवार्य है।',
+          'वादी द्वारा प्रस्तुत साक्ष्यों एवं गवाहों के बयानों का गंभीरतापूर्वक अवलोकन किया गया। वादी पक्ष ने अपने कथन की पुष्टि हेतु कुल तीन साक्षियों का परीक्षण कराया जिनमें से साक्षी क्रमांक एक ने विवादित भूमि से संबंधित मूल विक्रय पत्र एवं खसरा प्रविष्टि की प्रमाणित प्रतिलिपि न्यायालय में प्रस्तुत की। प्रतिवादी पक्ष की ओर से जिरह के दौरान कुछ तकनीकी आपत्तियां उठाई गईं, परंतु दस्तावेजी प्रमाणों के खंडन हेतु कोई विश्वसनीय प्रति-साक्ष्य प्रस्तुत नहीं किया गया। अभिलेखों से यह भली-भांति प्रमाणित होता है कि दोनों पक्षों के मध्य पूर्व में जो लिखित समझौता निष्पादित हुआ था उसकी शर्तों का पालन प्रतिवादी द्वारा निर्धारित अवधि में नहीं किया गया, जिसके कारण वादी को आर्थिक क्षति उठानी पड़ी। माननीय उच्च न्यायालय के स्थापित न्यायिक सिद्धांतों के आलोक में यह स्पष्ट है कि जब लिखित दस्तावेज स्वयं स्थिति को प्रमाणित करते हों तो केवल मौखिक कथनों के आधार पर उन्हें अस्वीकार नहीं किया जा सकता। अतः न्यायालय दावा आंशिक रूप से डिक्री करते हुए यह आदेश पारित करता है कि प्रतिवादी तीन माह की अवधि के भीतर समझौते के अनुसार देय राशि वादी को अदा करे। यदि निर्धारित समय सीमा में भुगतान नहीं किया जाता है तो वादी विधि अनुसार निष्पादन कार्यवाही प्रारंभ करने का अधिकारी होगा। वाद व्यय उभयपक्ष स्वयं वहन करेंगे तथा तदनुसार डिक्री पत्र तैयार किया जाए।'
         ],
         cpct: [
-          'भारत एक कृषि प्रधान देश है और यहाँ की संस्कृति विश्व भर में प्रसिद्ध है। शिक्षा के माध्यम से ही समाज का वास्तविक विकास संभव हो सकता है तथा प्रत्येक नागरिक को अपने कर्तव्यों का पालन निष्ठापूर्वक करना चाहिए। डिजिटल युग में कंप्यूटर का ज्ञान अत्यंत आवश्यक हो गया है जिससे सरकारी और निजी कार्यालयों में कार्य की गति और पारदर्शिता बढ़ी है।',
-          'पर्यावरण का संरक्षण आज संपूर्ण मानव जाति के लिए एक गंभीर चुनौती बन चुका है। बढ़ते प्रदूषण को रोकने के लिए हमें अधिक से अधिक वृक्ष लगाने चाहिए तथा जल का दुरुपयोग रोकना चाहिए। यदि प्रत्येक व्यक्ति अपने स्तर पर छोटे-छोटे प्रयास करे तो आने वाली पीढ़ी के लिए एक स्वच्छ और सुरक्षित भविष्य का निर्माण किया जा सकता है।',
-          'समय का सदुपयोग सफलता की सबसे बड़ी कुंजी है। जो व्यक्ति अपने सभी कार्य योजनाबद्ध तरीके से और नियमित रूप से करता है वह कठिन से कठिन लक्ष्य को भी आसानी से प्राप्त कर लेता है। निरंतर अभ्यास और धैर्य के साथ किसी भी कौशल में दक्षता हासिल की जा सकती है, विशेषकर हिंदी टंकण जैसी कला में एकाग्रता अत्यंत महत्वपूर्ण है।'
+          'भारत एक कृषि प्रधान देश है और यहाँ की समृद्ध संस्कृति एवं परंपराएं विश्व भर में प्रसिद्ध हैं। शिक्षा के माध्यम से ही समाज का वास्तविक विकास संभव हो सकता है तथा प्रत्येक नागरिक को अपने कर्तव्यों का पालन निष्ठापूर्वक करना चाहिए। डिजिटल युग में कंप्यूटर एवं हिंदी टंकण का ज्ञान अत्यंत आवश्यक हो गया है जिससे सरकारी और निजी कार्यालयों में कार्य की गति, शुद्धता और पारदर्शिता में उल्लेखनीय वृद्धि हुई है। आज प्रत्येक महत्वपूर्ण कार्य ऑनलाइन प्रणाली के माध्यम से संपादित किया जाता है और सूचना प्रौद्योगिकी ने आम नागरिक के जीवन को पहले की तुलना में कहीं अधिक सरल एवं सुविधाजनक बना दिया है। नियमित अभ्यास, एकाग्रता और सही तकनीक के उपयोग से कोई भी अभ्यर्थी उत्कृष्ट टंकण गति प्राप्त कर सकता है। इसलिए परीक्षा की तैयारी करते समय केवल गति ही नहीं बल्कि शुद्धता पर भी बराबर ध्यान देना आवश्यक है। जो विद्यार्थी प्रतिदिन योजनाबद्ध तरीके से हिंदी और अंग्रेजी दोनों भाषाओं में अभ्यास करते हैं, वे निर्धारित समय के भीतर आत्मविश्वास के साथ लक्ष्य प्राप्त कर लेते हैं।',
+          'पर्यावरण का संरक्षण आज संपूर्ण मानव जाति के लिए एक अत्यंत गंभीर चुनौती बन चुका है। तेजी से बढ़ते औद्योगीकरण और शहरीकरण के कारण वायु, जल तथा ध्वनि प्रदूषण लगातार बढ़ रहा है जिसका सीधा प्रतिकूल प्रभाव हमारे स्वास्थ्य और पारिस्थितिकी तंत्र पर पड़ रहा है। इस संकट से निपटने के लिए हमें अधिक से अधिक वृक्ष लगाने चाहिए, जल का अनावश्यक दुरुपयोग रोकना चाहिए और ऊर्जा के स्वच्छ एवं नवीकरणीय स्रोतों को बढ़ावा देना चाहिए। यदि प्रत्येक व्यक्ति अपने दैनिक जीवन में छोटे-छोटे सकारात्मक परिवर्तन करे जैसे प्लास्टिक के उपयोग को कम करना, बिजली की बचत करना और सार्वजनिक परिवहन का उपयोग करना, तो हम आने वाली पीढ़ी के लिए एक स्वच्छ, हरा-भरा और सुरक्षित भविष्य सुनिश्चित कर सकते हैं। शासन की योजनाओं के साथ-साथ जनभागीदारी भी इस दिशा में सबसे महत्वपूर्ण भूमिका निभाती है।',
+          'समय का सदुपयोग जीवन में सफलता की सबसे बड़ी कुंजी है। जो व्यक्ति अपने सभी कार्य योजनाबद्ध तरीके से और नियमित रूप से पूरा करता है वह कठिन से कठिन लक्ष्य को भी सहजता से प्राप्त कर लेता है। निरंतर अभ्यास और धैर्य के साथ किसी भी कौशल में दक्षता हासिल की जा सकती है, विशेषकर हिंदी टंकण जैसी कला में सही उंगलियों की स्थिति और एकाग्रता अत्यंत महत्वपूर्ण है। रेमिंगटन गेल लेआउट में बार-बार उपयोग होने वाले शब्दों, मात्राओं और रेफ के अभ्यास से गति में स्वाभाविक सुधार आता है। अनावश्यक चिंता करने के बजाय शांत मन से प्रत्येक शब्द को ध्यानपूर्वक पढ़कर टाइप करना चाहिए ताकि त्रुटियां न्यूनतम रहें और शुद्ध गति निरंतर बढ़ती रहे।'
         ],
         ssc: [
-          'केंद्र सरकार द्वारा नागरिकों की सुविधा के लिए अनेक डिजिटल सेवाएं प्रारंभ की गई हैं। इन सेवाओं के माध्यम से अब लोग घर बैठे अपने प्रमाण पत्र बनवा सकते हैं और विभिन्न योजनाओं के लिए ऑनलाइन आवेदन कर सकते हैं। इससे समय की बचत के साथ-साथ कार्यालयों में होने वाली अनावश्यक भीड़ भी कम हुई है और प्रशासनिक कार्यप्रणाली अधिक कुशल बनी है।',
-          'किसी भी लोकतांत्रिक राष्ट्र की प्रगति में उसके नागरिकों की जागरूकता और सक्रिय भागीदारी का विशेष महत्व होता है। संविधान द्वारा प्रदत्त अधिकारों के साथ-साथ हमें अपने मौलिक कर्तव्यों का भी भली-भांति निर्वहन करना चाहिए। आपसी सद्भाव, सम्मान और अनुशासन के बल पर ही हम देश को विकास की नई ऊंचाइयों तक पहुंचा सकते हैं।',
-          'स्वास्थ्य ही सबसे बड़ा धन है और स्वस्थ शरीर में ही स्वस्थ मस्तिष्क का निवास होता है। संतुलित आहार, नियमित व्यायाम और पर्याप्त नींद मनुष्य को शारीरिक एवं मानसिक रूप से ऊर्जावान बनाए रखते हैं। आधुनिक जीवनशैली की भागदौड़ के बीच हमें प्रतिदिन कुछ समय योग और ध्यान के लिए अवश्य निकालना चाहिए ताकि तनाव से मुक्ति मिल सके।'
+          'केंद्र सरकार द्वारा नागरिकों की सुविधा एवं प्रशासनिक पारदर्शिता को बढ़ावा देने के लिए अनेक डिजिटल सेवाएं प्रारंभ की गई हैं। इन सेवाओं के माध्यम से अब लोग घर बैठे अपने आवश्यक प्रमाण पत्र बनवा सकते हैं, विभिन्न कल्याणकारी योजनाओं के लिए ऑनलाइन आवेदन कर सकते हैं और अपने आवेदनों की वास्तविक स्थिति की जांच कर सकते हैं। इससे नागरिकों के बहुमूल्य समय और धन की बचत होने के साथ-साथ सरकारी कार्यालयों में होने वाली अनावश्यक भीड़ भी कम हुई है। दस्तावेजों के डिजिटल सत्यापन की सुविधा से कार्यप्रणाली अधिक सुरक्षित, विश्वसनीय और उत्तरदायी बनी है। ग्रामीण और शहरी दोनों क्षेत्रों में डिजिटल साक्षरता बढ़ाने के लिए लगातार प्रशिक्षण कार्यक्रम आयोजित किए जा रहे हैं ताकि समाज का प्रत्येक वर्ग इन आधुनिक सुविधाओं का समान रूप से लाभ उठा सके।',
+          'किसी भी लोकतांत्रिक राष्ट्र की प्रगति में उसके नागरिकों की जागरूकता और सक्रिय भागीदारी का विशेष महत्व होता है। संविधान द्वारा प्रदत्त मौलिक अधिकारों के साथ-साथ हमें अपने संवैधानिक कर्तव्यों का भी पूरी निष्ठा के साथ निर्वहन करना चाहिए। आपसी सद्भाव, कानून का सम्मान, समयबद्धता और अनुशासन के बल पर ही हम देश को विकास की नई ऊंचाइयों तक पहुंचा सकते हैं। सरकारी कर्मचारियों के लिए यह और भी अधिक आवश्यक है कि वे जनसेवा की भावना के साथ ईमानदारी और संवेदनशीलता से अपने दायित्वों का पालन करें ताकि जनता का प्रशासनिक व्यवस्था पर विश्वास और अधिक मजबूत हो सके।',
+          'स्वास्थ्य ही सबसे बड़ा धन है और स्वस्थ शरीर में ही स्वस्थ मस्तिष्क का निवास होता है। संतुलित आहार, नियमित व्यायाम, स्वच्छ जल और पर्याप्त नींद मनुष्य को शारीरिक एवं मानसिक रूप से ऊर्जावान बनाए रखते हैं। आधुनिक जीवनशैली की भागदौड़ तथा लंबे समय तक कंप्यूटर पर कार्य करने के कारण तनाव और आंखों की थकान जैसी समस्याएं सामान्य होती जा रही हैं। ऐसे में हमें प्रतिदिन कुछ समय योग, प्राणायाम और ध्यान के लिए अवश्य निकालना चाहिए तथा कार्य के बीच छोटे विराम लेकर शरीर को आराम देना चाहिए ताकि हमारी कार्यक्षमता और मानसिक स्पष्टता बनी रहे।'
         ]
       };
 
@@ -4519,10 +4747,132 @@
 
       /* =====================================================================
          11B. MS WORD RIBBON, RULER, TABLE PICKER & FIND/REPLACE
+         Tablet-bulletproof DOM alignment, block styles, and click/touch handling!
          ===================================================================== */
+      function getSelectedBlocks() {
+        restoreWordRange();
+        const sel = window.getSelection();
+        const blocks = [];
+        const addBlock = (b) => {
+          if (b && b !== el.wordPage && !b.classList?.contains('page-break') && !blocks.includes(b)) blocks.push(b);
+        };
+        const isBlockTag = (tag) => /^(P|DIV|H1|H2|H3|BLOCKQUOTE|LI|TD|TH)$/i.test(tag);
+
+        // If #wordPage is completely empty, create a clean <p> first so alignment & typing work instantly!
+        if (!el.wordPage.childNodes.length) {
+          const p = document.createElement('p');
+          p.innerHTML = '<br>';
+          el.wordPage.appendChild(p);
+          const r = document.createRange();
+          r.setStart(p, 0); r.collapse(true);
+          if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+          saveWordRange();
+          return [p];
+        }
+
+        // If bare top-level text node exists, wrap it in <p> so alignment always works on tablets!
+        if (sel && sel.rangeCount > 0 && el.wordPage.contains(sel.anchorNode)) {
+          const range = sel.getRangeAt(0);
+          if (range.collapsed) {
+            let n = sel.anchorNode;
+            if (n === el.wordPage) {
+              const p = el.wordPage.querySelector('p,h1,h2,div:not(.page-break),blockquote,li') || (() => {
+                const np = document.createElement('p'); np.innerHTML = '<br>'; el.wordPage.appendChild(np); return np;
+              })();
+              return [p];
+            }
+            if (n.nodeType === 3 && n.parentNode === el.wordPage) {
+              const p = document.createElement('p');
+              el.wordPage.insertBefore(p, n);
+              p.appendChild(n);
+              const r2 = document.createRange();
+              r2.setStart(n, Math.min(range.startOffset, n.nodeValue.length));
+              r2.collapse(true);
+              sel.removeAllRanges(); sel.addRange(r2);
+              saveWordRange();
+              return [p];
+            }
+            while (n && n !== el.wordPage) {
+              if (n.nodeType === 1 && isBlockTag(n.tagName)) { addBlock(n); break; }
+              n = n.parentNode;
+            }
+            return blocks;
+          }
+          // Non-collapsed selection: gather every block intersecting the range
+          const candidates = Array.from(el.wordPage.querySelectorAll('p,h1,h2,h3,blockquote,li,td,th'));
+          candidates.forEach(b => {
+            try { if (range.intersectsNode(b)) addBlock(b); } catch { /* ignore */ }
+          });
+          if (!blocks.length) {
+            let n = range.commonAncestorContainer;
+            if (n.nodeType === 3 && n.parentNode === el.wordPage) {
+              const p = document.createElement('p');
+              el.wordPage.insertBefore(p, n);
+              p.appendChild(n);
+              return [p];
+            }
+            while (n && n !== el.wordPage) {
+              if (n.nodeType === 1 && isBlockTag(n.tagName)) { addBlock(n); break; }
+              n = n.parentNode;
+            }
+          }
+          return blocks;
+        }
+        // No selection inside wordPage: apply to last paragraph!
+        const last = Array.from(el.wordPage.children).reverse().find(c => !c.classList?.contains('page-break') && isBlockTag(c.tagName));
+        if (last) return [last];
+        const p = document.createElement('p'); p.innerHTML = '<br>'; el.wordPage.appendChild(p);
+        return [p];
+      }
+
+      const ALIGN_MAP = {
+        justifyLeft: 'left',
+        justifyCenter: 'center',
+        justifyRight: 'right',
+        justifyFull: 'justify'
+      };
+
+      function applyBlockAlign(cmd) {
+        const alignVal = ALIGN_MAP[cmd];
+        if (!alignVal) return false;
+        const blocks = getSelectedBlocks();
+        blocks.forEach(b => { b.style.textAlign = alignVal; });
+        el.wordPage.focus();
+        saveWordRange();
+        syncRibbonStates();
+        pushUndo(el.wordPage.innerHTML);
+        updateStats();
+        return true;
+      }
+
+      function applyBlockTag(newTag) {
+        const tag = String(newTag || 'P').toUpperCase();
+        const blocks = getSelectedBlocks();
+        blocks.forEach(b => {
+          if (/^(TD|TH|LI)$/i.test(b.tagName) || b.tagName === tag) return;
+          const rep = document.createElement(tag);
+          if (b.style && b.style.textAlign) rep.style.textAlign = b.style.textAlign;
+          rep.innerHTML = b.innerHTML || '<br>';
+          b.replaceWith(rep);
+          const r = document.createRange();
+          r.selectNodeContents(rep);
+          r.collapse(false);
+          const sel = window.getSelection();
+          if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+        });
+        el.wordPage.focus();
+        saveWordRange();
+        syncRibbonStates();
+        pushUndo(el.wordPage.innerHTML);
+        updateStats();
+      }
+
       function execWordCmd(cmd, value) {
+        if (ALIGN_MAP[cmd]) { applyBlockAlign(cmd); return; }
+        if (cmd === 'formatBlock') { applyBlockTag(value); return; }
         focusActiveEditor();
-        document.execCommand(cmd, false, value === undefined ? null : value);
+        try { document.execCommand('styleWithCSS', false, true); } catch { /* ignore */ }
+        try { document.execCommand(cmd, false, value === undefined ? null : value); } catch { /* ignore */ }
         saveWordRange();
         syncRibbonStates();
         pushUndo(el.wordPage.innerHTML);
@@ -4531,24 +4881,46 @@
 
       function syncRibbonStates() {
         if (!isWordMode()) return;
+        const sel = window.getSelection();
+        let activeBlock = null;
+        if (sel && sel.rangeCount > 0 && el.wordPage.contains(sel.anchorNode)) {
+          let n = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+          while (n && n !== el.wordPage) {
+            if (/^(P|DIV|H1|H2|H3|BLOCKQUOTE|LI|TD|TH)$/i.test(n.tagName)) { activeBlock = n; break; }
+            n = n.parentElement;
+          }
+        }
+        const curAlign = activeBlock ? (activeBlock.style.textAlign || 'left').toLowerCase() : 'left';
         document.querySelectorAll('[data-cmd]').forEach(btn => {
           const cmd = btn.dataset.cmd;
-          try { btn.classList.toggle('active', document.queryCommandState(cmd)); } catch { /* ignore */ }
+          if (ALIGN_MAP[cmd]) {
+            btn.classList.toggle('active', curAlign === ALIGN_MAP[cmd]);
+          } else {
+            try { btn.classList.toggle('active', document.queryCommandState(cmd)); } catch { /* ignore */ }
+          }
         });
+        if (activeBlock && /^(P|H1|H2|BLOCKQUOTE)$/i.test(activeBlock.tagName)) {
+          const sb = document.getElementById('selBlock');
+          if (sb && document.activeElement !== sb) sb.value = activeBlock.tagName.toUpperCase();
+        }
       }
 
+      // Use mousedown (preventDefault keeps desktop focus!) + click (100% reliable on iPad & Android tablets!)
       document.querySelectorAll('[data-cmd]').forEach(btn => {
-        btn.addEventListener('pointerdown', (e) => {
+        btn.addEventListener('mousedown', (e) => { e.preventDefault(); });
+        btn.addEventListener('click', (e) => {
           e.preventDefault();
           execWordCmd(btn.dataset.cmd);
         });
       });
 
-      document.getElementById('btnWordUndo').addEventListener('pointerdown', (e) => { e.preventDefault(); doUndo(); });
-      document.getElementById('btnWordRedo').addEventListener('pointerdown', (e) => { e.preventDefault(); doRedo(); });
+      document.getElementById('btnWordUndo').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('btnWordUndo').addEventListener('click', doUndo);
+      document.getElementById('btnWordRedo').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('btnWordRedo').addEventListener('click', doRedo);
 
       document.getElementById('selBlock').addEventListener('change', (e) => {
-        execWordCmd('formatBlock', e.target.value);
+        applyBlockTag(e.target.value);
       });
 
       document.getElementById('selFont').addEventListener('change', (e) => {
@@ -4725,15 +5097,21 @@
         r.setStart(nextPara, 0);
         r.collapse(true);
         const s2 = window.getSelection();
-        s2.removeAllRanges();
-        s2.addRange(r);
+        if (s2) { s2.removeAllRanges(); s2.addRange(r); }
         el.wordPage.focus();
         saveWordRange();
-        pb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Reliable scroll across BOTH desktop desk container AND tablet window scrolling!
+        try {
+          const targetTop = Math.max(0, pb.offsetTop - 28);
+          el.wordDesk.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } catch { /* ignore */ }
+        if (window.innerWidth <= 1024 && typeof pb.scrollIntoView === 'function') {
+          setTimeout(() => pb.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+        }
         pushUndo(el.wordPage.innerHTML);
         updateStats();
         const totalPages = el.wordPage.querySelectorAll('.page-break').length + 1;
-        toast('Added Page ' + totalPages, 'ok');
+        toast('Added Page ' + totalPages + ' — scroll down to type!', 'ok');
       }
 
       el.wordPage.addEventListener('click', (e) => {
@@ -4750,9 +5128,15 @@
         }
       });
 
-      document.getElementById('btnPageBreak').addEventListener('pointerdown', (e) => {
+      document.getElementById('btnPageBreak').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('btnPageBreak').addEventListener('click', (e) => {
         e.preventDefault();
         addNewPage(false);
+      });
+      document.getElementById('btnTitleAddPage').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('btnTitleAddPage').addEventListener('click', (e) => {
+        e.preventDefault();
+        addNewPage(true);
       });
       document.getElementById('btnAddPageBelow').addEventListener('click', () => {
         addNewPage(true);
@@ -4828,11 +5212,158 @@
         }
       });
 
+      /* =====================================================================
+         12. LIVE 60FPS SAKURA PETALS, SNOWFALL & MIDNIGHT STARLIGHT CANVAS
+         Pure atmospheric UI backdrop — zero lag, zero print/export interference!
+         ===================================================================== */
+      const fxCanvas = document.getElementById('fxCanvas');
+      const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+      let fxEnabled = safeGet('rg_fx_v1', '1') !== '0';
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        fxEnabled = false;
+      }
+      let fxTheme = 'sakura';
+      let fxParticles = [];
+      let fxRaf = null;
+
+      function resizeFx() {
+        if (!fxCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fxCanvas.width = Math.floor(window.innerWidth * dpr);
+        fxCanvas.height = Math.floor(window.innerHeight * dpr);
+        if (fxCtx) fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnParticles(theme) {
+        const w = window.innerWidth || 1280;
+        const h = window.innerHeight || 800;
+        fxParticles = [];
+        if (!fxEnabled || !fxCtx) return;
+        if (theme === 'sakura') {
+          const colors = ['#ffb7d1', '#ffc9dd', '#ff9ec3', '#ffe0ec', '#f8a5c8'];
+          const count = Math.min(44, Math.max(22, Math.floor(w / 34)));
+          for (let i = 0; i < count; i++) {
+            fxParticles.push({
+              kind: 'petal', x: Math.random() * w, y: Math.random() * h,
+              sz: 6 + Math.random() * 7, vx: 0.45 + Math.random() * 0.65,
+              vy: 0.75 + Math.random() * 0.9, rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.04, sway: Math.random() * Math.PI * 2,
+              col: colors[i % colors.length], alpha: 0.6 + Math.random() * 0.35
+            });
+          }
+        } else if (theme === 'snow') {
+          const count = Math.min(72, Math.max(36, Math.floor(w / 20)));
+          for (let i = 0; i < count; i++) {
+            fxParticles.push({
+              kind: 'snow', x: Math.random() * w, y: Math.random() * h,
+              sz: 1.8 + Math.random() * 4.2, vx: (Math.random() - 0.5) * 0.55,
+              vy: 0.55 + Math.random() * 1.15, sway: Math.random() * Math.PI * 2,
+              alpha: 0.42 + Math.random() * 0.55
+            });
+          }
+        } else if (theme === 'midnight') {
+          const count = 30;
+          for (let i = 0; i < count; i++) {
+            fxParticles.push({
+              kind: 'star', x: Math.random() * w, y: Math.random() * h,
+              sz: 1.2 + Math.random() * 2.2, vx: (Math.random() - 0.5) * 0.2,
+              vy: -0.1 - Math.random() * 0.22, sway: Math.random() * Math.PI * 2,
+              alpha: 0.25 + Math.random() * 0.55
+            });
+          }
+        }
+      }
+
+      function tickFx() {
+        if (!fxCtx) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        fxCtx.clearRect(0, 0, w, h);
+        if (!fxEnabled || !fxParticles.length) { fxRaf = null; return; }
+        for (const p of fxParticles) {
+          p.sway += 0.022;
+          p.x += p.vx + Math.sin(p.sway) * 0.48;
+          p.y += p.vy;
+          if (p.kind === 'petal') {
+            p.rot += p.vrot;
+            if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+            if (p.x > w + 25) p.x = -20;
+            fxCtx.save();
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.scale(1, 0.55 + 0.45 * Math.sin(p.sway * 1.5));
+            fxCtx.globalAlpha = p.alpha;
+            fxCtx.fillStyle = p.col;
+            fxCtx.shadowColor = 'rgba(217, 70, 128, 0.35)';
+            fxCtx.shadowBlur = 4;
+            fxCtx.beginPath();
+            fxCtx.moveTo(0, -p.sz);
+            fxCtx.bezierCurveTo(p.sz * 0.95, -p.sz * 0.6, p.sz * 0.95, p.sz * 0.7, 0, p.sz);
+            fxCtx.bezierCurveTo(-p.sz * 0.95, p.sz * 0.7, -p.sz * 0.95, -p.sz * 0.6, 0, -p.sz);
+            fxCtx.fill();
+            fxCtx.restore();
+          } else if (p.kind === 'snow') {
+            if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+            if (p.x > w + 10) p.x = -10;
+            if (p.x < -10) p.x = w + 10;
+            fxCtx.save();
+            fxCtx.globalAlpha = p.alpha;
+            fxCtx.fillStyle = '#ffffff';
+            fxCtx.shadowColor = '#bae6fd';
+            fxCtx.shadowBlur = 6;
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          } else {
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            fxCtx.save();
+            fxCtx.globalAlpha = p.alpha * (0.55 + 0.45 * Math.sin(p.sway * 2));
+            fxCtx.fillStyle = '#c4b5fd';
+            fxCtx.shadowColor = '#818cf8';
+            fxCtx.shadowBlur = 8;
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          }
+        }
+        fxRaf = requestAnimationFrame(tickFx);
+      }
+
+      function updateFx() {
+        resizeFx();
+        spawnParticles(fxTheme);
+        if (fxRaf) cancelAnimationFrame(fxRaf);
+        if (fxEnabled && fxParticles.length) fxRaf = requestAnimationFrame(tickFx);
+        else if (fxCtx) fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        const btn = document.getElementById('btnFxToggle');
+        if (btn) {
+          btn.textContent = fxEnabled ? '✨ FX' : 'FX: OFF';
+          btn.classList.toggle('soft-on', fxEnabled);
+        }
+      }
+      window.addEventListener('resize', resizeFx);
+      document.getElementById('btnFxToggle').addEventListener('click', () => {
+        fxEnabled = !fxEnabled;
+        safeSet('rg_fx_v1', fxEnabled ? '1' : '0');
+        updateFx();
+        toast(fxEnabled ? 'Live atmosphere effects ON ✨' : 'Effects paused');
+      });
+
+      // Expand/collapse long court passages
+      document.getElementById('btnExpandPassage').addEventListener('click', (e) => {
+        const tall = el.passageBox.classList.toggle('tall');
+        e.currentTarget.textContent = tall ? 'Collapse' : 'Expand View';
+      });
+
       // Themes
       function setTheme(t) {
+        fxTheme = t;
         document.documentElement.setAttribute('data-theme', t);
         document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === t));
         safeSet('rg_theme_v2', t);
+        updateFx();
       }
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
         btn.addEventListener('click', () => setTheme(btn.dataset.themeBtn));
@@ -4999,8 +5530,8 @@
         catch { toast('Copy blocked by browser', 'err'); }
       });
 
-      // Init saved theme & mode (default to 'work' = Matter One Split View as requested!)
-      setTheme(safeGet('rg_theme_v2', 'emerald'));
+      // Init saved theme (default to dreamy Sakura blossom!) & mode
+      setTheme(safeGet('rg_theme_v2', 'sakura'));
       el.docFileName.value = safeGet('rg_filename_v2', 'hindi-matter');
       el.docFileName.addEventListener('input', () => safeSet('rg_filename_v2', el.docFileName.value));
       switchMode('work');
