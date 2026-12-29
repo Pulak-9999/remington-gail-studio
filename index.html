@@ -945,6 +945,7 @@
 
     /* MS Word Ribbon Toolbar */
     .word-titlebar {
+      flex: none;
       padding: 6px 10px;
       background: linear-gradient(90deg, #1b4b8c, #245ca6);
       color: #fff;
@@ -1043,6 +1044,7 @@
     .wt-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
     .word-ribbon {
+      flex: none;
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -1249,28 +1251,34 @@
     .ruler-margin-r { right: 0; width: 12%; border-left: 1px solid #64748b; }
     .ruler-tick { position: relative; z-index: 1; line-height: 1.1; }
 
-    /* Soft Desk + Realistic A4 White Paper Page */
+    /* Soft Desk + Realistic A4 White Paper Page (block layout prevents Safari flex-shrink collapse!) */
     .word-desk {
-      flex: 1;
+      display: block;
+      flex: 1 1 0;
+      min-height: 0;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       background: #dde4ea;
-      padding: 20px 18px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      padding: 22px 18px 40px;
+      text-align: center;
     }
     [data-theme="paper"] .word-desk { background: #e8e1d5; }
     [data-theme="midnight"] .word-desk { background: #0a0f1c; }
 
     .word-page {
+      display: block;
+      flex: none;
+      margin: 0 auto;
+      text-align: left;
       width: 100%;
       max-width: 794px;
       min-height: 980px;
+      height: auto;
       background: #ffffff;
       color: #111827;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06);
       border-radius: 3px;
-      padding: var(--page-pad-y, 56px) var(--page-pad-x, 58px);
+      padding: var(--page-pad-y, 56px) var(--page-pad-x, 58px) 140px;
       font-family: var(--doc-family, 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Mangal', 'Nirmala UI', sans-serif);
       font-size: var(--doc-size, 14pt);
       line-height: var(--doc-lh, 1.7);
@@ -1280,6 +1288,7 @@
       overflow-wrap: break-word;
       word-break: break-word;
       position: relative;
+      z-index: 2;
     }
     .word-page:empty::before {
       content: attr(data-placeholder);
@@ -1317,12 +1326,12 @@
     .word-page th { background: #f1f5f9; font-weight: 700; }
     .word-page .page-break {
       position: relative;
-      margin: 28px calc(var(--page-pad-x, 58px) * -1) 24px;
-      padding: 12px 18px;
+      margin: 44px calc(var(--page-pad-x, 58px) * -1) 34px;
+      padding: 16px 18px;
       background: #dde4ea;
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: inset 0 6px 10px -8px rgba(15, 23, 42, 0.22), inset 0 -6px 10px -8px rgba(15, 23, 42, 0.16);
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: inset 0 8px 12px -9px rgba(15, 23, 42, 0.25), inset 0 -8px 12px -9px rgba(15, 23, 42, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1334,40 +1343,49 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      pointer-events: none;
     }
+    .word-page .page-break + p { min-height: 1.85em; margin-top: 2px; }
     [data-theme="paper"] .word-page .page-break { background: #e8e1d5; }
     [data-theme="midnight"] .word-page .page-break { background: #0a0f1c; color: #94a3b8; border-color: rgba(255,255,255,0.08); }
     .word-page .page-break .pb-label {
-      padding: 2px 10px;
+      padding: 3px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       color: #334155;
       border: 1px solid #cbd5e1;
       font-size: 0.68rem;
       font-weight: 700;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .word-page .page-break .pb-del {
       border: 1px solid #cbd5e1;
       background: #fff;
       color: #dc2626;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      opacity: 0.55;
+      pointer-events: auto;
+      opacity: 0.72;
       transition: opacity 0.15s, background 0.15s;
     }
     .word-page .page-break:hover .pb-del,
     .word-page .page-break .pb-del:hover { opacity: 1; background: #fee2e2; border-color: #f87171; }
 
     .add-page-below {
-      margin-top: 14px;
       display: inline-flex;
+      flex: none;
+      margin: 22px auto 8px;
       align-items: center;
       gap: 6px;
       padding: 8px 18px;
@@ -1391,6 +1409,7 @@
 
     /* Word Bottom Status Bar */
     .word-statusbar {
+      flex: none;
       padding: 5px 12px;
       background: var(--surface-2);
       border-top: 1px solid var(--border);
@@ -3364,7 +3383,30 @@
         updateStats();
       }
 
-      /* Ensure a valid collapsed/active Range inside #wordPage */
+      /* Helper: detect if a DOM node is inside a non-editable .page-break divider */
+      function getClosestPageBreak(node) {
+        if (!node) return null;
+        const elNode = node.nodeType === 1 ? node : node.parentElement;
+        return elNode && elNode.closest ? elNode.closest('.page-break') : null;
+      }
+
+      function moveCaretAfterPageBreak(pb) {
+        let nextP = pb.nextElementSibling;
+        if (!nextP || nextP.classList.contains('page-break') || /^(HR)$/i.test(nextP.tagName)) {
+          nextP = document.createElement('p');
+          nextP.innerHTML = '<br>';
+          pb.after(nextP);
+        }
+        const r = document.createRange();
+        r.setStart(nextP, 0);
+        r.collapse(true);
+        const sel = window.getSelection();
+        if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+        saveWordRange();
+        return r;
+      }
+
+      /* Ensure a valid collapsed/active Range inside an editable block of #wordPage (NEVER inside .page-break!) */
       function ensureWordRange() {
         const sel = window.getSelection();
         if (!sel) return null;
@@ -3372,13 +3414,36 @@
           restoreWordRange();
         }
         if (sel.rangeCount === 0 || !el.wordPage.contains(sel.anchorNode)) {
+          let last = el.wordPage.lastElementChild;
+          if (!last || last.classList.contains('page-break')) {
+            last = document.createElement('p');
+            last.innerHTML = '<br>';
+            el.wordPage.appendChild(last);
+          }
           const r = document.createRange();
-          r.selectNodeContents(el.wordPage);
+          r.selectNodeContents(last);
           r.collapse(false);
           sel.removeAllRanges();
           sel.addRange(r);
+          return r;
         }
-        return sel.getRangeAt(0);
+        const curRange = sel.getRangeAt(0);
+        const badPb = getClosestPageBreak(curRange.startContainer) || getClosestPageBreak(curRange.endContainer);
+        if (badPb) {
+          return moveCaretAfterPageBreak(badPb);
+        }
+        // If caret sits directly on #wordPage immediately pointing at a .page-break, jump into the <p> after it
+        if (curRange.startContainer === el.wordPage && el.wordPage.childNodes.length) {
+          const prev = el.wordPage.childNodes[curRange.startOffset - 1];
+          const at = el.wordPage.childNodes[curRange.startOffset];
+          if (prev && prev.nodeType === 1 && prev.classList.contains('page-break')) {
+            return moveCaretAfterPageBreak(prev);
+          }
+          if (at && at.nodeType === 1 && at.classList.contains('page-break')) {
+            return moveCaretAfterPageBreak(at);
+          }
+        }
+        return curRange;
       }
 
       /* Read text inside active text node before caret (works inside bold/italic/table cells too!) */
@@ -3741,6 +3806,14 @@
           return;
         }
 
+        // In Word mode, never allow typing/deleting inside a .page-break label!
+        if (isWordMode()) {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount > 0 && el.wordPage.contains(sel.anchorNode) && getClosestPageBreak(sel.anchorNode)) {
+            moveCaretAfterPageBreak(getClosestPageBreak(sel.anchorNode));
+          }
+        }
+
         if (!state.mangalOn) return;
 
         if (e.key === 'Backspace') {
@@ -3754,6 +3827,22 @@
             setPendingI(false);
             setStrokeMsg('Pending ि cancelled');
             return;
+          }
+          // Protect .page-break dividers from partial Backspace corruption in Safari/Chrome
+          if (isWordMode()) {
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0 && sel.isCollapsed) {
+              const r = sel.getRangeAt(0);
+              let block = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
+              while (block && block.parentElement !== el.wordPage) block = block.parentElement;
+              if (block && block.previousElementSibling && block.previousElementSibling.classList.contains('page-break')) {
+                const atStart = (r.startOffset === 0 && (r.startContainer === block || r.startContainer === block.firstChild));
+                if (atStart) {
+                  e.preventDefault();
+                  return;
+                }
+              }
+            }
           }
           return;
         }
@@ -3796,6 +3885,7 @@
 
         if (CODE_MAP[code]) {
           e.preventDefault();
+          if (isWordMode()) ensureWordRange();
           state.lastKeydownHandledAt = Date.now();
           startTimer();
           state.strokes++;
@@ -5298,11 +5388,15 @@
         const pbs = el.wordPage.querySelectorAll('.page-break');
         pbs.forEach((pb, idx) => {
           const pageNum = idx + 2;
-          let lbl = pb.querySelector('.pb-label');
-          if (!lbl) {
-            pb.innerHTML = '<span class="pb-label">Page ' + pageNum + '</span><button type="button" class="pb-del" title="Remove this page break" aria-label="Remove page ' + pageNum + '">×</button>';
-          } else {
-            lbl.textContent = 'Page ' + pageNum;
+          pb.setAttribute('contenteditable', 'false');
+          // Always rebuild clean label so Safari can never retain corrupted text inside PAGE N!
+          pb.innerHTML = '<span class="pb-label" contenteditable="false">Page ' + pageNum + '</span><button type="button" class="pb-del" contenteditable="false" title="Remove this page break" aria-label="Remove page ' + pageNum + '">×</button>';
+          // Guarantee an editable paragraph always follows every page break!
+          const nxt = pb.nextElementSibling;
+          if (!nxt || nxt.classList.contains('page-break')) {
+            const p = document.createElement('p');
+            p.innerHTML = '<br>';
+            pb.after(p);
           }
         });
       }
@@ -5312,15 +5406,14 @@
         const pb = document.createElement('div');
         pb.className = 'page-break';
         pb.setAttribute('contenteditable', 'false');
-        pb.innerHTML = '<span class="pb-label">Page</span><button type="button" class="pb-del" title="Remove this page break" aria-label="Remove page">×</button>';
 
         const nextPara = document.createElement('p');
         nextPara.innerHTML = '<br>';
 
         const sel = window.getSelection();
-        const hasFocusInside = !appendAtEnd && sel && sel.rangeCount > 0 && el.wordPage.contains(sel.anchorNode);
+        const insideValid = !appendAtEnd && sel && sel.rangeCount > 0 && el.wordPage.contains(sel.anchorNode) && !getClosestPageBreak(sel.anchorNode);
 
-        if (hasFocusInside) {
+        if (insideValid) {
           let block = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
           while (block && block.parentElement !== el.wordPage) block = block.parentElement;
           if (block && block.parentElement === el.wordPage) {
@@ -5335,25 +5428,29 @@
         }
 
         renumberPages();
+        const targetP = pb.nextElementSibling || nextPara;
+        el.wordPage.focus();
         const r = document.createRange();
-        r.setStart(nextPara, 0);
+        r.setStart(targetP, 0);
         r.collapse(true);
         const s2 = window.getSelection();
         if (s2) { s2.removeAllRanges(); s2.addRange(r); }
-        el.wordPage.focus();
         saveWordRange();
-        // Reliable scroll across BOTH desktop desk container AND tablet window scrolling!
-        try {
-          const targetTop = Math.max(0, pb.offsetTop - 28);
-          el.wordDesk.scrollTo({ top: targetTop, behavior: 'smooth' });
-        } catch { /* ignore */ }
-        if (window.innerWidth <= 1024 && typeof pb.scrollIntoView === 'function') {
-          setTimeout(() => pb.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
-        }
+        // Reliable scroll across BOTH desktop desk container AND Safari/tablet scrolling!
+        requestAnimationFrame(() => {
+          try {
+            el.wordDesk.scrollTo({ top: Math.max(0, pb.offsetTop - 20), behavior: 'smooth' });
+          } catch {
+            el.wordDesk.scrollTop = Math.max(0, pb.offsetTop - 20);
+          }
+          if (window.innerWidth <= 1024 && typeof pb.scrollIntoView === 'function') {
+            pb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
         pushUndo(el.wordPage.innerHTML);
         updateStats();
         const totalPages = el.wordPage.querySelectorAll('.page-break').length + 1;
-        toast('Added Page ' + totalPages + ' — scroll down to type!', 'ok');
+        toast('Added Page ' + totalPages + ' — type below Page ' + totalPages + '!', 'ok');
       }
 
       el.wordPage.addEventListener('click', (e) => {
